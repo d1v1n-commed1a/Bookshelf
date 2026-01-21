@@ -1,0 +1,234 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, height=device-height, initial-scale=1.0">
+    <title>@bb_a.ng33's Book store</title>
+    <link rel="stylesheet" href="./BS_sidebar.css">
+    <link rel="stylesheet" href="./BS_main.css">
+    <style>
+        body {
+            font-family: system-ui, sans-serif;
+            line-height: 1.6;
+            margin: 0px;
+            background-color: #BCA88D;
+            background-image: url(./media/background.avif);
+            background-size: cover;
+            background-position: center;
+        }
+
+        body::before {
+            content: "";
+            position: fixed;
+            inset: 0;
+            background: rgba(188, 168, 141, 0.35);
+            backdrop-filter: blur(6px);
+            -webkit-backdrop-filter: blur(6px);
+            z-index: -1;
+        }
+
+        .layout {
+            display: grid;
+            grid-template-areas:
+                "header header"
+                "content sidebar"
+                "footer footer";
+            grid-template-columns: 1fr 330px;
+            grid-template-rows: 60px 1fr 30px;
+            height: 100vh;
+        }
+
+        header {
+            grid-area: header;
+            background: #3E3F29;
+            color: #F1F0E4;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 0 20px;
+        }
+
+        aside {
+            grid-area: sidebar;
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+            padding: 20px;
+            font-size: 14px;
+        }
+
+        main.content {
+            grid-area: content;
+            padding: 20px;
+            overflow: hidden;
+            display: flex;
+            align-items: flex-start;
+            justify-content: center;
+        }
+    </style>
+</head>
+
+<body>
+    <div class="layout">
+        <header>
+            <strong>
+                <h2>📚 𝕭𝖔𝔬𝓴 𝓢𝓱𝖊𝓵𝓕 📚</h2>
+            </strong>
+            <p><small>🗝️ Sign in | Log in</small></p>
+        </header>
+
+        <aside>
+            <div class="card-stack" id="cardStack">
+                <section class="memo-card active" data-index="1">
+                    <button class="tab" type="button"></button>
+                    <div class="content">
+                        <br>
+                        <hr class="memo-hr hr-yellow">
+                        <h3>📍 Book List</h3>
+                        <label class="field book-filter">
+                            <span>Category</span>
+                            <select id="categorySelect"></select>
+                        </label>
+                        <p><input type="checkbox" name="stockCheck" value="stockCheck" /> In stock</p>
+                        <ul id="bookList"></ul>
+                    </div>
+                </section>
+                <section class="memo-card" data-index="2">
+                    <button class="tab" type="button"></button>
+                    <div class="content">
+                        <br>
+                        <hr class="memo-hr hr-beige">
+                        <h3>📍 Shopping cart</h3>
+                        <div class="calc-box">
+                            <label class="field">
+                                <span>🔎 책 검색</span>
+                                <input id="cartSearch" type="text" placeholder="제목/저자/출판사" />
+                            </label>
+                            <label class="field">
+                                <span>도서 선택</span>
+                                <select id="cartSelect"></select>
+                            </label>
+                            <label class="field field-row">
+                                <span>수량</span><br>
+                                <input id="cartQty" type="number" min="1" value="1" />
+                                <button id="addToCartBtn" type="button">장바구니 담기</button>
+                            </label>
+                        </div>
+                        <div class="cart-box">
+                            <hr class="memo-hr hr-beige">
+                            <h4 class="cart-title">🧺 장바구니</h4>
+                            <ul id="cartList" class="cart-list"></ul>
+                        </div>
+                        <div class="avg-box">
+                            <div class="avg-row">
+                                <span>선택 도서 평균 가격</span>
+                                <strong id="avgPrice"></strong>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+                <section class="memo-card" data-index="3">
+                    <button class="tab" type="button"></button>
+                    <div class="content">
+                        <br>
+                        <hr class="memo-hr hr-mint">
+                        <h3>📍 재고 추가</h3>
+                        <div class="restock-box">
+                            <label class="field">
+                                <span>🔎 책 검색</span>
+                                <input id="restockSearch" type="text" placeholder="제목/저자/출판사" />
+                            </label>
+                            <label class="field">
+                                <span>도서 선택</span>
+                                <select id="restockSelect"></select>
+                            </label>
+                            <div class="restock-current">
+                                <span>현재 재고</span>
+                                <strong id="restockCurrent">-</strong>
+                            </div>
+                            <label class="field field-row">
+                                <span>추가 수량</span><br>
+                                <input id="restockQty" type="number" min="1" value="1" />
+                                <button id="restockBtn" type="button">재고 추가</button>
+                            </label>
+                            <div class="restock-result">
+                                <span>반영된 재고</span>
+                                <strong id="restockAfter">-</strong>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+                <section class="memo-card" data-index="4">
+                    <button class="tab" type="button"></button>
+                    <div class="content">
+                        <br>
+                        <hr class="memo-hr hr-green">
+                        <h3>📍 도서 요청</h3>
+                        <form id="requestForm" class="request-form">
+                            <label class="field">
+                                <span>제목</span>
+                                <input id="reqTitle" type="text" value="프론트엔드 개발자를 위한 자바스크립트" required />
+                            </label>
+                            <label class="field">
+                                <span>저자</span>
+                                <input id="reqAuthor" type="text" value="알렉스 뱅크스" required />
+                            </label>
+                            <label class="field">
+                                <span>출판사</span>
+                                <input id="reqPublisher" type="text" value="에이콘출판사" required />
+                            </label>
+                            <label class="field field-row">
+                                <span>출간년도</span>
+                                <input id="reqYear" type="number" value="2022" min="0" />
+                            </label>
+                            <label class="field">
+                                <span>ISBN</span>
+                                <input id="reqIsbn" type="text" value="978-89-6848-345-6" required />
+                            </label>
+                            <label class="field field-row">
+                                <span>가격(원)</span>
+                                <input id="reqPrice" type="number" value="40000" min="0" required />
+                            </label>
+                            <label class="field field-row">
+                                <span>재고</span>
+                                <input id="reqStock" type="number" value="0" min="0" required />
+                            </label>
+                            <label class="field">
+                                <span>카테고리</span>
+                                <input id="reqCategory" type="text" value="프로그래밍" />
+                            </label>
+                            <button id="requestBtn" type="submit">서버에 도서 요청</button>
+                            <p id="requestStatus" class="request-status" aria-live="polite"></p>
+                        </form>
+                    </div>
+                </section>
+            </div>
+        </aside>
+
+        <main class="content">
+            <div class="shelf-viewport" id="shelfViewport">
+                <div class="shelf-frame">
+                    <div class="shelf-scroll" id="shelfScroll">
+                        <div class="shelf-layer" id="shelfLayer">
+                            <img src="./media/shelf2.png" alt="shelf" class="shelf-img" id="shelfImg" />
+                            <div class="shelf-grid" id="shelfGrid"></div>
+                        </div>
+                    </div>
+                </div>
+                <div class="scroll-rail" id="scrollRail">
+                    <div class="scroll-thumb" id="scrollThumb"></div>
+                </div>
+            </div>
+        </main>
+
+        <main class="books">
+
+        </main>
+    </div>
+
+    <script type="module" src="./BS_sidebar.js"></script>
+    <script type="module" src="./BS_main.js"></script>
+</body>
+
+</html>

@@ -1,0 +1,414 @@
+.card-stack {
+    position: relative;
+    height: 100%;
+}
+
+.memo-card {
+    position: absolute;
+    left: 0;
+    right: 0;
+    top: 20px;
+    margin-right: 15px;
+
+    min-height: 460px;
+    height: 96%;
+    background: #F1F0E4;
+    border-radius: 7px;
+    padding: 18px 14px 14px;
+
+    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.23);
+    box-sizing: border-box;
+    transform: translate(var(--x, 0px), var(--y, 0px));
+    transition: transform .25s ease;
+}
+
+.memo-card.active {
+    transform: translate(0, 0);
+    box-shadow: 0 8px 18px rgba(0, 0, 0, 0.1);
+}
+
+.memo-card .tab {
+    position: absolute;
+    top: -25px;
+    padding: 6px 10px;
+    border: 0;
+    height: 62px;
+    width: 40px;
+    border-radius: 5px 5px 0 0;
+    cursor: pointer;
+    box-shadow: 0 0 5px rgba(0, 0, 0, 0.4);
+    z-index: 9999;
+    pointer-events: auto;
+}
+
+.memo-card.memo-card[data-index="1"] .tab {
+    background-color: #fcb852;
+    left: 5%;
+    transform: translateX(5%);
+}
+
+.memo-card.memo-card[data-index="2"] .tab {
+    background-color: #fad89e;
+    left: 24%;
+    transform: translateX(-24%);
+}
+
+.memo-card.memo-card[data-index="3"] .tab {
+    background-color: #C1D8C3;
+    left: 41%;
+    transform: translateX(-41%);
+}
+
+.memo-card.memo-card[data-index="4"] .tab {
+    background-color: #6A9C89;
+    left: 58.2%;
+    transform: translateX(-58.2%);
+}
+
+.memo-card .content h3 {
+    margin: 0 0 8px;
+    font-size: 16px;
+}
+
+.memo-card .content p {
+    margin: 0;
+    font-size: 14px;
+    padding-left: 12px;
+}
+
+/* hr */
+.memo-hr {
+    border: 0;
+    height: 0;
+    border-top: 1.5px solid transparent;
+    margin: 10px 0 12px;
+}
+
+.hr-yellow {
+    border-top-color: #fcb852;
+}
+
+.hr-beige {
+    border-top-color: #fad89e;
+}
+
+.hr-mint {
+    border-top-color: #C1D8C3;
+}
+
+.hr-green {
+    border-top-color: #6A9C89;
+}
+
+/* 1번째 메모 */
+.memo-card[data-index="1"] .content {
+    display: flex;
+    flex-direction: column;
+    height: 100%;
+    min-height: 0;
+}
+
+.memo-card[data-index="1"] .book-filter {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+    font-size: 13px;
+    padding-left: 9px;
+    margin-top: 2px;
+}
+
+.memo-card[data-index="1"] .book-filter select {
+    padding: 10px 12px;
+    margin-right: 13px;
+    margin-bottom: 5px;
+    border-radius: 10px;
+    border: 1px solid rgba(0, 0, 0, 0.12);
+    background: rgba(255, 255, 255, 0.7);
+    outline: none;
+}
+
+#bookList {
+    list-style: none;
+    margin: 6px 0 0;
+    padding: 2px;
+    flex: 1;
+    min-height: 0;
+    overflow-y: auto;
+    padding-right: 9px;
+}
+
+.book-card {
+    background: rgba(255, 255, 255, 0.6);
+    border-radius: 8px;
+    padding: 8px 10px;
+    margin: 6px 2px;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
+    border-right: 4px solid #fcb852;
+    border-bottom: 4px solid #fcb852;
+}
+
+.book-title {
+    font-size: 14px;
+    font-weight: 600;
+    margin: 0 0 6px;
+}
+
+.memo-card .content .book-meta {
+    font-size: 11px;
+    color: #555;
+    margin: 0 0 10px;
+}
+
+.memo-card .content .book-row {
+    font-size: 12px;
+    font-weight: 700;
+    margin: 2px 0;
+}
+
+.book-price {
+    color: #B77466;
+}
+
+.book-stock.in {
+    color: #6A9C89;
+}
+
+.book-stock.out {
+    color: #bb2323;
+}
+
+/* 2번째 메모 */
+.memo-card[data-index="2"] .content {
+    height: 100%;
+    display: flex;
+    flex-direction: column;
+    min-height: 0;
+    overflow: hidden;
+}
+
+.memo-card[data-index="2"] .calc-box {
+    display: flex;
+    flex: 0 0 auto;
+    flex-direction: column;
+    gap: 10px;
+}
+
+.memo-card[data-index="2"] .field {
+    display: flex;
+    flex-direction: column;
+    gap: 7px;
+    font-size: 13px;
+}
+
+.memo-card[data-index="2"] .field input,
+.memo-card[data-index="2"] .field select {
+    padding: 10px 12px;
+    border-radius: 10px;
+    border: 1px solid rgba(0, 0, 0, 0.12);
+    background: rgba(255, 255, 255, 0.7);
+    outline: none;
+}
+
+.memo-card[data-index="2"] .field-row {
+    display: grid;
+    grid-template-columns: 110px 1fr;
+    gap: 8px;
+}
+
+.memo-card[data-index="2"] #addToCartBtn {
+    padding: 10px 12px;
+    border-radius: 10px;
+    border: 1px solid rgba(0, 0, 0, 0.15);
+    background: #f1f0e4;
+    cursor: pointer;
+}
+
+.memo-card[data-index="2"] .cart-box {
+    margin-top: 14px;
+    flex: 1 1 auto;
+    min-height: 0;
+    display: flex;
+    flex-direction: column;
+}
+
+.memo-card[data-index="2"] .cart-title {
+    margin: 0 0 1px;
+    font-size: 14px;
+}
+
+.memo-card[data-index="2"] .cart-list {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    flex: 1 1 auto;
+    min-height: 0;
+    max-height: 220px;
+    overflow-y: auto;
+    padding-right: 6px;
+}
+
+.memo-card[data-index="2"] .cart-item {
+    display: grid;
+    grid-template-columns: 1fr auto;
+    gap: 8px;
+    align-items: center;
+    background: #fff;
+    border-radius: 12px;
+    padding: 10px 12px;
+    margin: 8px 2px;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
+    border-left: 4px solid #fad89e;
+    font-size: 13px;
+}
+
+.memo-card[data-index="2"] .cart-item small {
+    color: #666;
+}
+
+.memo-card[data-index="2"] .cart-remove {
+    border: none;
+    background: transparent;
+    cursor: pointer;
+    font-size: 12px;
+}
+
+.memo-card[data-index="2"] .avg-box {
+    margin-top: 12px;
+    flex: 0 0 auto;
+    padding: 10px 12px;
+    background: rgba(255, 255, 255, 0.6);
+    border-radius: 12px;
+    border: 1px solid rgba(0, 0, 0, 0.08);
+}
+
+.memo-card[data-index="2"] .avg-row {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    font-size: 14px;
+}
+
+/* 3번째 메모 */
+.memo-card[data-index="3"] .content {
+    height: 100%;
+    display: flex;
+    flex-direction: column;
+    min-height: 0;
+    overflow: hidden;
+}
+
+.memo-card[data-index="3"] .restock-box {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    flex: 1 1 auto;
+    min-height: 0;
+}
+
+.memo-card[data-index="3"] .field {
+    display: flex;
+    flex-direction: column;
+    gap: 7px;
+    font-size: 13px;
+}
+
+.memo-card[data-index="3"] .field input,
+.memo-card[data-index="3"] .field select {
+    padding: 10px 12px;
+    border-radius: 10px;
+    border: 1px solid rgba(0, 0, 0, 0.12);
+    background: rgba(255, 255, 255, 0.7);
+    outline: none;
+}
+
+.memo-card[data-index="3"] .field-row {
+    display: grid;
+    grid-template-columns: 110px 1fr;
+    gap: 8px;
+}
+
+.memo-card[data-index="3"] #restockBtn {
+    padding: 10px 12px;
+    border-radius: 10px;
+    border: 1px solid rgba(0, 0, 0, 0.15);
+    background: #f1f0e4;
+    cursor: pointer;
+}
+
+.memo-card[data-index="3"] .restock-current,
+.memo-card[data-index="3"] .restock-result {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    font-size: 14px;
+    padding: 10px 12px;
+    background: rgba(255, 255, 255, 0.6);
+    border-radius: 12px;
+    border: 1px solid rgba(0, 0, 0, 0.08);
+}
+
+/* 4번째 메모 */
+.memo-card[data-index="4"] .content {
+    height: 100%;
+    display: flex;
+    flex-direction: column;
+    min-height: 0;
+    overflow-x: hidden;
+    margin: 2px;
+}
+
+.request-form {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    flex: 1 1 auto;
+    min-height: 0;
+    overflow-y: auto;
+    overflow-x: hidden;
+
+    padding-right: 13px;
+    padding-bottom: 12px;
+}
+
+.request-form .field {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+    font-size: 13px;
+}
+
+.request-form .field-row {
+    display: grid;
+    grid-template-columns: 110px 100px;
+    gap: 8px;
+    align-items: center;
+}
+
+.request-form input {
+    padding: 10px 12px;
+    border-radius: 10px;
+    border: 1px solid rgba(0, 0, 0, 0.12);
+    background: rgba(255, 255, 255, 0.7);
+    outline: none;
+}
+
+#requestBtn {
+    margin-top: 6px;
+    padding: 10px 12px;
+    border-radius: 10px;
+    border: 1px solid rgba(0, 0, 0, 0.15);
+    background: #f1f0e4;
+    cursor: pointer;
+}
+
+#requestBtn:disabled {
+    opacity: .6;
+    cursor: not-allowed;
+}
+
+.request-status {
+    margin: 6px 0 0;
+    font-size: 12px;
+    color: #555;
+    min-height: 18px;
+}

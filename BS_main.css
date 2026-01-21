@@ -1,0 +1,122 @@
+.shelf-viewport {
+    top: 30px;
+    position: relative;
+    width: min(100%, 980px);
+    height: 74dvh;
+    overflow: visible;
+}
+
+.shelf-frame {
+    position: relative;
+    width: 100%;
+    height: 74dvh;
+    overflow: hidden;
+}
+
+.shelf-scroll {
+    position: relative;
+    z-index: 1;
+    width: 100%;
+    height: 74dvh;
+    overflow-x: auto;
+    overflow-y: hidden;
+    white-space: nowrap;
+    scroll-behavior: smooth;
+    -webkit-overflow-scrolling: touch;
+}
+
+.shelf-scroll::-webkit-scrollbar {
+    display: none;
+}
+
+.shelf-img {
+    height: 100%;
+    width: auto;
+    display: inline-block;
+}
+
+.shelf-viewport::before,
+.shelf-viewport::after {
+    content: "";
+    position: absolute;
+    top: 0;
+    width: 28px;
+    height: 100%;
+    pointer-events: none;
+    z-index: 5;
+}
+
+.shelf-viewport::before {
+    left: 0;
+    background: linear-gradient(to right, rgba(0, 0, 0, 0.22), rgba(0, 0, 0, 0));
+}
+
+.shelf-viewport::after {
+    right: 0;
+    background: linear-gradient(to left, rgba(0, 0, 0, 0.22), rgba(0, 0, 0, 0));
+}
+
+.scroll-rail {
+    position: absolute;
+    bottom: 3px;
+    left: 16px;
+    right: 16px;
+    height: 14px;
+    z-index: 1000;
+    pointer-events: auto;
+    cursor: grab;
+    user-select: none;
+    touch-action: none;
+    border-radius: 999px;
+    background: rgba(0, 0, 0, 0.10);
+    box-shadow: inset 0 0 0 1px rgba(0, 0, 0, 0.12);
+}
+
+.scroll-rail:active {
+    cursor: grabbing;
+}
+
+.scroll-thumb {
+    position: absolute;
+    bottom: 2px;
+    left: 0;
+    height: 10px;
+    width: 120px;
+    border-radius: 999px;
+    background: rgba(0, 0, 0, 0.25);
+    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.18);
+    transform: translateX(0px);
+    will-change: transform;
+    pointer-events: none;
+}
+
+.shelf-layer {
+    position: relative;
+    height: 74dvh;
+    display: inline-block;
+}
+
+.shelf-grid {
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+}
+
+.shelf-slot {
+    position: absolute;
+    display: flex;
+    align-items: flex-end;
+    justify-content: center;
+    gap: 8px;
+    overflow: hidden;
+    border-radius: 6px;
+    /* outline: 1px dashed rgba(255, 0, 0, 0.35); */
+}
+
+.shelf-book {
+    width: 42%;
+    height: 92%;
+    object-fit: contain;
+    transform-origin: bottom center;
+    filter: drop-shadow(0 3px 3px rgba(0, 0, 0, 0.48));
+}
